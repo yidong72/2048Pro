@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Clear+Sans:wght@400;700&display=swap');
+
+/* Animation Speed Variables */
+:root {
+  --animation-duration: 150ms;
+}
+
+[data-animation-speed="slow"] {
+  --animation-duration: 300ms;
+}
+
+[data-animation-speed="normal"] {
+  --animation-duration: 150ms;
+}
+
+[data-animation-speed="instant"] {
+  --animation-duration: 0ms;
+}
+
+/* Theme CSS Variables */
+:root,
+[data-theme="classic"] {
+  /* Classic theme - beige/orange traditional 2048 colors */
+  --color-game-bg: #faf8ef;
+  --color-game-board: #bbada0;
+  --color-game-cell: #cdc1b4;
+  --color-text-dark: #776e65;
+  --color-text-light: #f9f6f2;
+  --color-tile-2: #eee4da;
+  --color-tile-4: #ede0c8;
+  --color-tile-8: #f2b179;
+  --color-tile-16: #f59563;
+  --color-tile-32: #f67c5f;
+  --color-tile-64: #f65e3b;
+  --color-tile-128: #edcf72;
+  --color-tile-256: #edcc61;
+  --color-tile-512: #edc850;
+  --color-tile-1024: #edc53f;
+  --color-tile-2048: #edc22e;
+  --color-tile-super: #3c3a32;
+}
+
+[data-theme="dark"] {
+  /* Dark theme - dark grey background with neon accents */
+  --color-game-bg: #1a1a2e;
+  --color-game-board: #16213e;
+  --color-game-cell: #0f3460;
+  --color-text-dark: #e0e0e0;
+  --color-text-light: #ffffff;
+  --color-tile-2: #2d3436;
+  --color-tile-4: #354259;
+  --color-tile-8: #00d4ff;
+  --color-tile-16: #00ff87;
+  --color-tile-32: #ff6b6b;
+  --color-tile-64: #ff4757;
+  --color-tile-128: #ffd93d;
+  --color-tile-256: #f9c74f;
+  --color-tile-512: #90be6d;
+  --color-tile-1024: #43aa8b;
+  --color-tile-2048: #577590;
+  --color-tile-super: #9b59b6;
+}
+
+[data-theme="high-contrast"] {
+  /* High Contrast theme - accessibility-focused colors */
+  --color-game-bg: #000000;
+  --color-game-board: #1a1a1a;
+  --color-game-cell: #333333;
+  --color-text-dark: #ffffff;
+  --color-text-light: #ffffff;
+  --color-tile-2: #444444;
+  --color-tile-4: #555555;
+  --color-tile-8: #0066cc;
+  --color-tile-16: #0077dd;
+  --color-tile-32: #cc4400;
+  --color-tile-64: #dd5500;
+  --color-tile-128: #997700;
+  --color-tile-256: #aa8800;
+  --color-tile-512: #009900;
+  --color-tile-1024: #00aa00;
+  --color-tile-2048: #00bb00;
+  --color-tile-super: #990099;
+}
+
+body {
+  background-color: var(--color-game-bg);
+  @apply font-sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease;
+}
+
+/* Adaptive text color for low-value tiles (2, 4) */
+.tile-text-adaptive {
+  color: var(--color-text-dark);
+}
+
+/* In dark and high-contrast themes, low-value tiles have light text */
+[data-theme="dark"] .tile-text-adaptive,
+[data-theme="high-contrast"] .tile-text-adaptive {
+  color: var(--color-text-light);
+}
+
+/* Prevent text selection during gameplay */
+.game-container {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent overscroll/bounce on iOS */
+html, body {
+  overscroll-behavior: none;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+/* Custom scrollbar for better UX */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bbada0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9e9082;
+}
+
+/* Respect prefers-reduced-motion system setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessibility: Enhanced focus indicators */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-tile-64, #f65e3b);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(246, 94, 59, 0.3);
+}
+
+/* High contrast theme focus indicators */
+[data-theme="high-contrast"] button:focus-visible,
+[data-theme="high-contrast"] a:focus-visible,
+[data-theme="high-contrast"] [role="button"]:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Dark theme focus indicators */
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] a:focus-visible,
+[data-theme="dark"] [role="button"]:focus-visible {
+  outline: 3px solid #00d4ff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.3);
+}
+
+/* Screen reader only utility class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-game-board);
+  color: var(--color-text-light);
+  padding: 8px 16px;
+  z-index: 100;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
